@@ -52,7 +52,7 @@ Handles authentication (via JWT), and uploads images
 | **dotenv**             | Loads environment variables from .env file                                                                     |
 | **multer**             | Handles image/file uploads (e.g., orphan profile photos)                                                       |
 | **nodemailer**         | Sends email notifications (e.g., sponsor matched, campaign alerts)                                             |
-| **axios**              |For calling external APIs like Google Maps (optional enhancement)                                               |
+| **axios**              |For calling external APIs like Google Maps , openstreetmap                                                      |
 
 
 ## **Tools**
