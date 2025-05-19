@@ -328,7 +328,7 @@
 
 ```
 
-### 8.2.2 POST Method
+### 8.2.2 Create Review but no such orphanage
 
 **API**: http://localhost:3000/api/reviews
 **Method**: `POST`  
@@ -351,6 +351,33 @@
 }
 
 ```
+
+### 8.2.3 POST Method
+
+**API**: http://localhost:3000/api/reviews
+**Method**: `POST`  
+
+**Request Body**:
+```json
+
+{
+  "orphanage_id": 6,
+  "rating": 5,
+  "comment": "The children were happy and well taken care of."
+}
+
+```
+**Response**:
+```json
+
+{
+    "success": false,
+    "error": "you are an orphanage's manager you can not make reviews"
+}
+
+
+```
+
 
 
 
