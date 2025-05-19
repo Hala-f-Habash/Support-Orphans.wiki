@@ -604,10 +604,536 @@ Authorization : `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjgsIm5
 }
 ```
 # 4. Volunteer & Service Matching
+Volunteers can register their availability and service types (teaching, medical, etc.). Orphanages submit service requests for upcoming needs. The system matches requests to appropriate volunteers based on:
+* Matching service_type.
+* Compatible availability (weekends, weekdays, flexible, etc.).
+* Email is sent to the orphanage manager.
+
+## 4.1 Register Volunteer
+
+**API**:http://localhost:3000/api/volunteers/register
+**Method**: `POST`  
+
+**Header**: 
+Authorization : `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEzLCJuYW1lIjoibm9vciIsInJvbGUiOiJ2b2x1bnRlZXIiLCJpYXQiOjE3NDc2NjY5MTcsImV4cCI6MTc0NzY3MDUxN30.mU5GYK350SFJFRzQRCLsoQhuJCqHZ2B6vtZQMTavgfQ
+
+**Body**:
+```json
+{ "service_type": "medical", "availability": "flexible" }
+```
+**Response**:
+```json
+{
+    "message": "Volunteer profile created successfully"
+}
+```
+
+## 4.2 Orphanage Manager Requests A service 
+
+**API**:http://localhost:3000/api/requests
+**Method**: `POST`  
+
+**Header**: 
+Authorization : `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEwLCJuYW1lIjoiIHJlZW0iLCJyb2xlIjoib3JwaGFuYWdlTWFuYWdlciIsImlhdCI6MTc0NzY2ODUwNSwiZXhwIjoxNzQ3NjcyMTA1fQ.4Tw2qO0e0VNFxbL5O2sODn7bYtZk691KUryiXxg0Fjo`
+
+**Body**:
+```json
+{
+"orphanage_name":"Sunshine Home",
+  "service_type": "medical",
+  "description": "We need volunteers to help with medical day.",
+  "needed_date": "2025-05-21",
+  "number_of_orphanages": 12
+}
+
+```
+**Response**:
+```json
+{
+    "message": "Request created successfully",
+    "requestId": 7
+}
+```
+## 4.3 Match Requests/Services
+
+**API**:http://localhost:3000/api/match/7
+**Method**: `POST`  
+
+**Header**: 
+Authorization : `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEwLCJuYW1lIjoiIHJlZW0iLCJyb2xlIjoib3JwaGFuYWdlTWFuYWdlciIsImlhdCI6MTc0NzY2ODUwNSwiZXhwIjoxNzQ3NjcyMTA1fQ.4Tw2qO0e0VNFxbL5O2sODn7bYtZk691KUryiXxg0Fjo `
+
+**Response**:
+```json
+{
+    "message": "Matching completed",
+    "matches": [
+        {
+            "volunteer_id": 2,
+            "service_type": "medical",
+            "availability": "weekdays"
+        },
+        {
+            "volunteer_id": 13,
+            "service_type": "medical",
+            "availability": "flexible"
+        }
+    ]
+}
+```
+**Email:**
+
+New Volunteer Match Found   External   Inbox
+HopeConnect <raghadmoh.tha@gmail.com>
+Dear Sunshine Home,
+
+2 volunteer(s) have been matched for your request.
+
+Service: medical
+
+Needed on: Wed May 21 2025 00:00:00 GMT+0300 (Eastern European Summer Time)
+
+HopeConnect Team
+
+## 4.4 Delete volunteer service 
+
+**API**: http://localhost:3000/api/volunteers/delete
+**Method**: `DELETE`  
+
+**Header**: 
+Authorization : `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEzLCJuYW1lIjoibm9vciIsInJvbGUiOiJ2b2x1bnRlZXIiLCJpYXQiOjE3NDc0MTUwNzQsImV4cCI6MTc0NzQxODY3NH0.i4IYEN1ZZFacIp9E61y5DNZbrAFdriZzRzTissklydM` 
+
+**Response**:
+```json
+{
+    "message": "(( Volunteer profile deleted successfully ))"
+}
+```
+# 5. Emergency Support System
+Admins can launch emergency campaigns for urgent needs (e.g., food crises, medical aid). Users can view active campaigns and donate.
+
+* Location of campaign is included (with openstreetmap link).
+
+* Email notifications sent to all donors/sponsors upon creation.
+
+* Campaigns are public (no login needed to view them).
+* Campaigns have a status (active/inactive) and start date.
+
+## 5.1 Create Emergency Campaign
 
 
+**API**:http://localhost:3000/api/campaigns
+**Method**: `POST`  
+
+**Header**: 
+Authorization : `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjgsIm5hbWUiOiIgd2FsZWVkIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzQ3MTY1NTUyLCJleHAiOjE3NDcxNjkxNTJ9.xLB5vDB1TnOOBqyga9u-iM80RVII1JGzXYqihcjGcZQ`
+
+**Body**:
+```json
+{
+  "title": "Emergency Winter Support",
+  "description": "We need warm blankets and jackets in Tulkarm area.",
+  "location": "Tulkarm, Palestine"
+}
+
+```
+**Response**:
+```json
+{
+    "message": "Campaign created",
+    "campaign": {
+        "id": 8,
+        "title": "Emergency Winter Support",
+        "description": "We need warm blankets and jackets in Nablus area.",
+        "location": "Palestine, Zeita - Illar, علار, منطقة أ, الضفة الغربية, 113, Palestinian Territory",
+        "lat": "32.3710952",
+        "lon": "35.1078677",
+        "map_url": "https://www.openstreetmap.org/?mlat=32.3710952&mlon=35.1078677"
+    }
+}
+```
+**Email:**
+Dear Alice Smith,
+
+We need your urgent support for: Emergency Winter Support.
+
+We need warm blankets and jackets in Nablus area.
+Location: [منتجع حياة نابلس, Tunis, رفيديا البلد, نابلس, منطقة أ, الضفة الغربية, +970, Palestinian Territory](https://www.google.com/maps/search/?api=1&query=%D9%85%D9%86%D8%AA%D8%AC%D8%B9%20%D8%AD%D9%8A%D8%A7%D8%A9%20%D9%86%D8%A7%D8%A8%D9%84%D8%B3%2C%20Tunis%2C%20%D8%B1%D9%81%D9%8A%D8%AF%D9%8A%D8%A7%20%D8%A7%D9%84%D8%A8%D9%84%D8%AF%2C%20%D9%86%D8%A7%D8%A8%D9%84%D8%B3%2C%20%D9%85%D9%86%D8%B7%D9%82%D8%A9%20%D8%A3%2C%20%D8%A7%D9%84%D8%B6%D9%81%D8%A9%20%D8%A7%D9%84%D8%BA%D8%B1%D8%A8%D9%8A%D8%A9%2C%20%2B970%2C%20Palestinian%20Territory)
+-HopeConnect Emergency Team
+
+## 5.2 Not Admin try to  Create Emergency Campaign
 
 
+**API**:http://localhost:3000/api/campaigns
+**Method**: `POST`  
+
+**Header**: 
+Authorization : `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjUsIm5hbWUiOiIgSGFsYSIsInJvbGUiOiJzcG9uc29yIiwiaWF0IjoxNzQ3MTY1OTgyLCJleHAiOjE3NDcxNjk1ODJ9.heuWzuL6QAJ_wD9HhBRttwEpNKg0wB5lC1J4cuDu1LE`
+
+**Body**:
+```json
+{
+  "title": "teaching Emergency - Gaza",
+  "description": "We need immediate supplies for child care units."
+}
+
+```
+**Response**:
+```json
+{
+    "error": "Only admins can create emergency campaigns"
+}
+```
+## 5.3 Invalid Campaign Location 
+
+**Body**:
+```json
+{
+  "title": "Emergency Winter Support",
+  "description": "We need warm blankets and jackets in palestine area.",
+  "location": "nottrue"
+}
+
+```
+**Response**:
+```json
+{
+    "error": "Invalid location. Please try another one."
+}
+```
+## 5.4 Show Active Campaigns
+
+**API**:http://localhost:3000/api/campaigns
+**Method**: `GET`  
+
+**Header**: 
+Authorization : `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjUsIm5hbWUiOiIgSGFsYSIsInJvbGUiOiJzcG9uc29yIiwiaWF0IjoxNzQ3MTY1OTgyLCJleHAiOjE3NDcxNjk1ODJ9.heuWzuL6QAJ_wD9HhBRttwEpNKg0wB5lC1J4cuDu1LE `
+
+
+**Response**:
+```json
+[
+    {
+        "campaign_id": 1,
+        "title": "Fundraising for Education",
+        "description": "Campaign to raise funds for education in orphanages",
+        "start_date": "2025-05-31T21:00:00.000Z",
+        "location": "Nablus, West Bank",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=Nablus%2C%20West%20Bank"
+    },
+    {
+        "campaign_id": 12,
+        "title": "Emergency Winter Support2",
+        "description": "We need warm blankets and jackets in Nablus area.",
+        "start_date": "2025-05-15T21:00:00.000Z",
+        "location": "نابلس, منطقة أ, الضفة الغربية, Palestinian Territory",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=%D9%86%D8%A7%D8%A8%D9%84%D8%B3%2C%20%D9%85%D9%86%D8%B7%D9%82%D8%A9%20%D8%A3%2C%20%D8%A7%D9%84%D8%B6%D9%81%D8%A9%20%D8%A7%D9%84%D8%BA%D8%B1%D8%A8%D9%8A%D8%A9%2C%20Palestinian%20Territory"
+    },
+    {
+        "campaign_id": 13,
+        "title": "Emergency Winter Support2",
+        "description": "We need warm blankets and jackets in jenin area.",
+        "start_date": "2025-05-15T21:00:00.000Z",
+        "location": "جنين, منطقة أ, الضفة الغربية, 180, Palestinian Territory",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=%D8%AC%D9%86%D9%8A%D9%86%2C%20%D9%85%D9%86%D8%B7%D9%82%D8%A9%20%D8%A3%2C%20%D8%A7%D9%84%D8%B6%D9%81%D8%A9%20%D8%A7%D9%84%D8%BA%D8%B1%D8%A8%D9%8A%D8%A9%2C%20180%2C%20Palestinian%20Territory"
+    },
+    {
+        "campaign_id": 2,
+        "title": "Medical Aid for Children",
+        "description": "Campaign to provide medical supplies for orphanages",
+        "start_date": "2025-05-14T21:00:00.000Z",
+        "location": "Nablus, West Bank",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=Nablus%2C%20West%20Bank"
+    },
+    {
+        "campaign_id": 5,
+        "title": "teaching Emergency - Gaza",
+        "description": "We need immediate supplies for child care units.",
+        "start_date": "2025-05-13T21:00:00.000Z",
+        "location": "Tulkarm, West Bank",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=Tulkarm%2C%20West%20Bank"
+    },
+    {
+        "campaign_id": 6,
+        "title": "Food Crisis in Jenin",
+        "description": "We need urgent support for orphanages in Jenin.",
+        "start_date": "2025-05-13T21:00:00.000Z",
+        "location": "Jenin, Palestine",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=Jenin%2C%20Palestine"
+    },
+    {
+        "campaign_id": 7,
+        "title": "Emergency Winter Support",
+        "description": "We need warm blankets and jackets in Nablus area.",
+        "start_date": "2025-05-13T21:00:00.000Z",
+        "location": "منتجع حياة نابلس, Tunis, رفيديا البلد, نابلس, منطقة أ, الضفة الغربية, +970, Palestinian Territory",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=%D9%85%D9%86%D8%AA%D8%AC%D8%B9%20%D8%AD%D9%8A%D8%A7%D8%A9%20%D9%86%D8%A7%D8%A8%D9%84%D8%B3%2C%20Tunis%2C%20%D8%B1%D9%81%D9%8A%D8%AF%D9%8A%D8%A7%20%D8%A7%D9%84%D8%A8%D9%84%D8%AF%2C%20%D9%86%D8%A7%D8%A8%D9%84%D8%B3%2C%20%D9%85%D9%86%D8%B7%D9%82%D8%A9%20%D8%A3%2C%20%D8%A7%D9%84%D8%B6%D9%81%D8%A9%20%D8%A7%D9%84%D8%BA%D8%B1%D8%A8%D9%8A%D8%A9%2C%20%2B970%2C%20Palestinian%20Territory"
+    },
+    {
+        "campaign_id": 8,
+        "title": "Emergency Winter Support",
+        "description": "We need warm blankets and jackets in Nablus area.",
+        "start_date": "2025-05-13T21:00:00.000Z",
+        "location": "Palestine, Zeita - Illar, علار, منطقة أ, الضفة الغربية, 113, Palestinian Territory",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=Palestine%2C%20Zeita%20-%20Illar%2C%20%D8%B9%D9%84%D8%A7%D8%B1%2C%20%D9%85%D9%86%D8%B7%D9%82%D8%A9%20%D8%A3%2C%20%D8%A7%D9%84%D8%B6%D9%81%D8%A9%20%D8%A7%D9%84%D8%BA%D8%B1%D8%A8%D9%8A%D8%A9%2C%20113%2C%20Palestinian%20Territory"
+    },
+    {
+        "campaign_id": 10,
+        "title": "Emergency Winter Support",
+        "description": "We need warm blankets and jackets in palestine area.",
+        "start_date": "2025-05-13T21:00:00.000Z",
+        "location": null,
+        "map_url": null
+    },
+    {
+        "campaign_id": 11,
+        "title": "Emergency Winter Support",
+        "description": "We need warm blankets and jackets in palestine area.",
+        "start_date": "2025-05-13T21:00:00.000Z",
+        "location": null,
+        "map_url": null
+    },
+    {
+        "campaign_id": 4,
+        "title": "Medical Emergency - Gaza",
+        "description": "We need immediate supplies for child care units.",
+        "start_date": "2025-05-12T21:00:00.000Z",
+        "location": "Tulkarm, West Bank",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=Tulkarm%2C%20West%20Bank"
+    }
+]
+```
+## 5.5  Donate to Emergency Campaign
+
+
+**API**:http://localhost:3000/api/campaigns/4/donate
+**Method**: `POST`  
+
+**Header**: 
+Authorization : `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjUsIm5hbWUiOiIgSGFsYSIsInJvbGUiOiJzcG9uc29yIiwiaWF0IjoxNzQ3MTY4NTY4LCJleHAiOjE3NDcxNzIxNjh9.tADYZgqytQkNpyLddKTE9Hk-RwGCK0uVYPmNum2bMnI`
+
+**Body**:
+```json
+{
+  "amount": 500
+}
+
+```
+**Response**:
+```json
+{
+    "message": "Thank you for your donation!",
+    "donationId": 10
+}
+```
+# 6. Revenue Model & Sustainability
+To ensure operational sustainability, a 2% fee is applied to monetary donations. This fee supports:
+
+* Server costs.
+* Maintenance.
+* NGO partnerships.
+* Admins can view the total revenue collected from these fees via a dedicated endpoint.
+
+## 6.1 Fees On Donations
+
+
+**API**:http://localhost:3000/api/donations
+**Method**: `POST`  
+
+**Header**: 
+Authorization : `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEyLCJuYW1lIjoiIHJlbWEiLCJyb2xlIjoiZG9ub3IiLCJpYXQiOjE3NDc0MDc3MTksImV4cCI6MTc0NzQxMTMxOX0.a_GsTcW8qt-JclfZ_uV0ZQxdXOGAUnYW5s8TDV-J0U4`
+
+**Body**:
+```json
+{
+  "orphanage_id": 1,
+  "type": "money",
+  "category": "education",
+  "amount": 500,
+  "details": "for School supplies and books"
+}
+
+
+```
+**Response**:
+```json
+{
+    "success": true,
+    "donationId": 7,
+    "platform_fee": 10,
+    "amount_sent_to_cause": 490,
+    "message": "Donation created successfully"
+}
+```
+## 6.2 Sponsor Donation with fees 
+
+
+**API**:http://localhost:3000/api/donations
+**Method**: `POST`  
+
+**Header**: 
+Authorization : `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjUsIm5hbWUiOiIgSGFsYSIsInJvbGUiOiJzcG9uc29yIiwiaWF0IjoxNzQ3NDA4ODY2LCJleHAiOjE3NDc0MTI0NjZ9.58nnHmQxoAGUWcu0ODiuFf76Xxi4fp8gIT-HlhW7gJo`
+
+**Body**:
+```json
+{
+  "orphanage_id": 1,
+  "type": "money",
+  "category": "medical",
+  "amount": 1000,
+  "details": "for medcine supplies "
+}
+
+
+```
+**Response**:
+```json
+{
+    "success": true,
+    "donationId": 9,
+    "platform_fee": 20,
+    "amount_sent_to_cause": 980,
+    "message": "Donation created successfully"
+}
+```
+## 6.3 Not allowed Donation
+
+**Response**:
+```json
+{
+    "success": false,
+    "error": "Only donors, sponsors, or admins can create donations"
+}
+```
+## 6.4 Admin view the platform revenues from fees
+
+
+**API**:http://localhost:3000/api/finance/revenue
+**Method**: `GET`  
+
+**Header**: 
+Authorization : `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjgsIm5hbWUiOiIgd2FsZWVkIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzQ3NDA5NTgwLCJleHAiOjE3NDc0MTMxODB9.pScWhdGYbw4W2JgFl1qWwnXjwun_2sTpYrg96B9Vzhc `
+
+**Response**:
+```json
+{
+    "success": true,
+    "message": "Total platform revenue from donation fees",
+    "revenue": 38
+}
+```
+## 6.5 Not Admin try to view revenue
+
+
+**API**:http://localhost:3000/api/finance/revenue
+**Method**: `GET`  
+
+**Header**: 
+Authorization : `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjUsIm5hbWUiOiIgSGFsYSIsInJvbGUiOiJzcG9uc29yIiwiaWF0IjoxNzQ3NDA4ODY2LCJleHAiOjE3NDc0MTI0NjZ9.58nnHmQxoAGUWcu0ODiuFf76Xxi4fp8gIT-HlhW7gJo`
+
+**Response**:
+```json
+{
+    "error": "Access denied: Admins only"
+}
+```
+## 6.6 Get revenue per specific month & year
+
+
+**API**:http://localhost:3000/api/finance/revenue?month=5&year=2024
+**Method**: `GET`  
+
+**Header**: 
+Authorization : `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjgsIm5hbWUiOiIgd2FsZWVkIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzQ3NDEwNDA2LCJleHAiOjE3NDc0MTQwMDZ9.fUJ3C-4Xnk7SustBVdOWn29-to5RpYd8iTQnvPyDUDY `
+
+**Response**:
+```json
+{
+    "success": true,
+    "message": "Total revenue for 5/2024",
+    "revenue": 8
+}
+```
+## 6.7 Get revenue per specific month
+
+
+**API**:http://localhost:3000/api/finance/revenue?month=5
+**Method**: `GET`  
+
+**Header**: 
+Authorization : `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjgsIm5hbWUiOiIgd2FsZWVkIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzQ3NDEwNDA2LCJleHAiOjE3NDc0MTQwMDZ9.fUJ3C-4Xnk7SustBVdOWn29-to5RpYd8iTQnvPyDUDY `
+
+**Response**:
+```json
+{
+    "success": true,
+    "message": "Total revenue",
+    "revenue": 38
+}
+```
+## 6.8 Get revenue per specific YEAR
+
+
+**API**:http://localhost:3000/api/finance/revenue?year=2025
+**Method**: `GET`  
+
+**Header**: 
+Authorization : `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjgsIm5hbWUiOiIgd2FsZWVkIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzQ3NDEwNDA2LCJleHAiOjE3NDc0MTQwMDZ9.fUJ3C-4Xnk7SustBVdOWn29-to5RpYd8iTQnvPyDUDY `
+
+**Response**:
+```json
+{
+    "success": true,
+    "message": "Total revenue",
+    "revenue": 30
+}
+```
+## 6.9 View metrics about the orphanages for NGO partnerships.
+
+
+**API**:http://localhost:3000/api/partners/metrics
+**Method**: `GET`  
+
+**Header**: 
+Authorization : `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjgsIm5hbWUiOiIgd2FsZWVkIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzQ3NDEwNDA2LCJleHAiOjE3NDc0MTQwMDZ9.fUJ3C-4Xnk7SustBVdOWn29-to5RpYd8iTQnvPyDUDY `
+
+**Response**:
+```json
+{
+    "success": true,
+    "data": [
+        {
+            "orphanage_id": 1,
+            "orphanage_name": "Hope Orphanage",
+            "total_orphans": 2,
+            "total_donations": 4,
+            "total_donated": "1962.00",
+            "total_requests": 2,
+            "total_matches": 2,
+            "average_rating": "4.0000"
+        },
+        {
+            "orphanage_id": 2,
+            "orphanage_name": "Sunshine Home",
+            "total_orphans": 3,
+            "total_donations": 4,
+            "total_donated": "40.00",
+            "total_requests": 2,
+            "total_matches": 2,
+            "average_rating": "5.0000"
+        },
+        {
+            "orphanage_id": 3,
+            "orphanage_name": "Future Care Center",
+            "total_orphans": 2,
+            "total_donations": 1,
+            "total_donated": null,
+            "total_requests": 1,
+            "total_matches": 1,
+            "average_rating": "3.5000"
+        }
+    ]
+}
+```
 
 
 
