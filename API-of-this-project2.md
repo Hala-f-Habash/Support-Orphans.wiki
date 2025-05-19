@@ -205,40 +205,83 @@
 
 # 8. Reviews (reviewRoutes.js)
 
-** In this route, anyone can make reviews on the orphanages except for the orphanages' Managers. Deleting a review can only be done by an admin without any conditions. An orphanage manager (user role) can only delete reviews on his/her orphanage if the review's comment contains bad words. These rules regulated to insure trust and transparency 
+** In this route, anyone can make reviews on the orphanages except for the orphanages' Managers. Deleting a review can only be done by an admin without any conditions. An orphanage manager (user role) can only delete reviews on his/her orphanage if the review's comment contains bad words. These rules were regulated to ensure trust and transparency 
 **
 
 
-## 8.1 Get All Revies
+## 8.1 Get All Reviews
 
 **API**: http://localhost:3000/api/reviews
 **Method**: `GET`  
 
 **Response**:
 ```json
+[
+    {
+        "review_id": 1,
+        "user_id": 1,
+        "orphanage_id": 2,
+        "rating": 5,
+        "comment": "This orphanage provides excellent care for the children."
+    },
+    {
+        "review_id": 2,
+        "user_id": 3,
+        "orphanage_id": 1,
+        "rating": 4,
+        "comment": "Good facilities and caring staff, but more activities are needed."
+    },
+    {
+        "review_id": 3,
+        "user_id": 2,
+        "orphanage_id": 3,
+        "rating": 3,
+        "comment": "The orphanage is decent, but the children need more educational support."
+    }
+]
+
+```
+
+## 8.2 Get Reviews By Orphanage's ID
+
+**API**: http://localhost:3000/api/reviews/orphanage/1
+**Method**: `GET`  
+
+**Response**:
+```json
+[
+    {
+        "review_id": 1,
+        "user_id": 5,
+        "orphanage_id": 1,
+        "rating": 5,
+        "comment": "The orphanage is decent, but the children need more educational support."
+    },
+    {
+        "review_id": 2,
+        "user_id": 3,
+        "orphanage_id": 1,
+        "rating": 4,
+        "comment": "Good facilities and caring staff, but more activities are needed."
+    }
 
 
 ```
 
-## 8.2 Get Revie By ID
+## 8.3 Get Review By ID 
 
-**API**: http://localhost:3000/api/reviews
+**API**: http://localhost:3000/api/reviews/1
 **Method**: `GET`  
 
 **Response**:
 ```json
-
-
-```
-
-## 8.3 Get All Revies
-
-**API**: http://localhost:3000/api/reviews
-**Method**: `GET`  
-
-**Response**:
-```json
-
+{
+    "review_id": 1,
+    "user_id": 1,
+    "orphanage_id": 2,
+    "rating": 5,
+    "comment": "This orphanage provides excellent care for the children."
+}
 
 ```
 
