@@ -495,6 +495,8 @@
 
 ## 9. Logistics & Resource Distribution
 
+** In this feature, we implemented a delivery and tracking system to match between donations and drivers. These routes with be called implicitly when creating a donation. (see next)**
+
 ### 9.1 GET Deliveries by status type
 
 **API**: http://localhost:3000/api/delivery/in_transit
@@ -629,4 +631,61 @@
 ```
 
 
+## 9.5 POST Methos
+
+### 9.5.1 add delivery and found an available driver
+
+**API**:http://localhost:3000/api/delivery
+**Method**: `POST`  
+
+**Request Body**:
+
+```json
+
+{
+  "donation_id": 3,
+  "location": "15 Main St, Nablus"
+}
+
+```
+**Response**:
+
+```json
+
+{
+    "success": true,
+    "message": "Delivery assigned to driver Ali, process will start within a week",
+    "deliveryId": 9,
+    "assignedDriver": "Ali"
+}
+
+```
+
+### 9.5.2 add delivery and found an available driver
+
+**API**:http://localhost:3000/api/delivery
+**Method**: `POST`  
+
+**Request Body**:
+
+```json
+
+{
+  "donation_id": 3,
+  "location": "15 Main St, Nablus"
+}
+
+```
+**Response**:
+
+```json
+
+{
+    "success": true,
+    "message": "Delivery created but no driver was available at the moment.",
+    "deliveryId": 10,
+    "assignedDriver": null
+}
+
+```
 
