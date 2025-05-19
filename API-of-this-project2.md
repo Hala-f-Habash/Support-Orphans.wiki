@@ -442,7 +442,7 @@
 **API**: http://localhost:3000/api/orphanage/id/verify
 **Method**: `PUT`  
 
-###8.6.1  Update verify flag not by Admin
+### 8.6.1  Update verify flag not by Admin
 
 **API**: http://localhost:3000/api/orphanage/3/verify
 **Method**: `PUT`  
@@ -465,7 +465,7 @@
 }
 ```
 
-###8.6.2  Update verify flag by Admin
+### 8.6.2  Update verify flag by Admin
 
 **API**: http://localhost:3000/api/orphanage/3/verify
 **Method**: `PUT`  
