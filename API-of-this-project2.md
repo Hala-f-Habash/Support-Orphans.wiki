@@ -82,7 +82,7 @@
 
 ```
 
-## 7.4
+## 7.4 Delete Driver By ID
 
 **API**: http://localhost:3000/api/drivers/3
 **Method**: `DELETE`  
