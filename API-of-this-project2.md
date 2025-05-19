@@ -117,7 +117,7 @@
 }
 
 ```
-## 7.6 Add Driver
+## 7.6 Add Driver with Valid Information
 
 **API**: http://localhost:3000/api/drivers
 **Method**: `POST`  
