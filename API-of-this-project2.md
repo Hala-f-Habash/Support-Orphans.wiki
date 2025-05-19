@@ -96,5 +96,22 @@
 }
 
 ```
+## 7.5 Update Driver's Availability
 
+**API**: http://localhost:3000/api/drivers/2/availability
+**Method**: `PUT`  
+
+**Request Body**:
+```json
+
+
+```
+**Response**:
+```json
+{
+    "success": true,
+    "message": "Driver availability updated"
+}
+
+```
 
