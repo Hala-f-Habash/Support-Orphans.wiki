@@ -120,6 +120,7 @@
 ## 7.6 POST Method
 
 **API**: http://localhost:3000/api/drivers
+
 **Method**: `POST`  
 
 ### 7.6.1 Add Driver with Valid Information
@@ -202,7 +203,7 @@
 
 {
     "success": false,
-    "error": "You are not authorized to add driver"
+    "error": "You are not authorized to add a driver"
 }
 
 ```
@@ -292,6 +293,7 @@
 ## 8.2 POST Method
 
 **API**: http://localhost:3000/api/reviews
+
 **Method**: `POST` 
 
 ### 8.2.1 Create Review Successfully 
@@ -299,7 +301,7 @@
 **API**: http://localhost:3000/api/reviews
 **Method**: `POST`  
 
-**Autherizer Roles**: everyone except for orphanage's manager 
+**Authorized Roles**: Everyone can create reviews except for the orphanage's manager 
 **Request Body**:
 ```json
 
@@ -344,7 +346,9 @@
 **Response**:
 ```json
 
-
+{
+    "error": "no such orphanage with this id"
+}
 
 ```
 
