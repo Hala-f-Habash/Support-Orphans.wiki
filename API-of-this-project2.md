@@ -1080,52 +1080,13 @@
 
 ```
 
-
-## 10.6 Track Donations
-
-** **
-
-**API**: http://localhost:3000/api/donations/6/status
-**Method**: `PATCH`
-
-**Allowed Roles**: Admins and orphanages managers.
-
-**Request Body**:
-```json
-
-{
-  "status": "delivered"
-}
-
-```
-**Response**: (authorized)
-```json
-
-{
-    "success": true,
-    "message": "Donation status updated"
-}
-
-```
-
-**Response**: (not authorized)
-```json
-
-{
-    "success": false,
-    "error": "Only admins or orphanage managers can update donation status"
-}
-
-```
-
-
-## 10.6 Track Donations (Update Status for donations)
+## 10.7 Track Donations (Update Status for Donations)
 
 
 **API**: http://localhost:3000/api/donations/6/status
 **Method**: `PATCH`
 
-**Allowed Roles**: Admins and orphanages managers.
+**Allowed Roles**: Admins and orphanages' managers.
 
 **Request Body**:
 ```json
@@ -1157,7 +1118,7 @@
 
 
 
-## 10.7 Delete Donations
+## 10.8 Delete Donations
 
 ** **
 
