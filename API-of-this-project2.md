@@ -118,6 +118,10 @@
 
 ```
 ## 7.6 POST Method
+
+**API**: http://localhost:3000/api/drivers
+**Method**: `POST`  
+
 ### 7.6.1 Add Driver with Valid Information
 
 **API**: http://localhost:3000/api/drivers
@@ -285,7 +289,64 @@
 
 ```
 
+## 8.2 POST Method
 
+**API**: http://localhost:3000/api/reviews
+**Method**: `POST` 
+
+### 8.2.1 Create Review Successfully 
+
+**API**: http://localhost:3000/api/reviews
+**Method**: `POST`  
+
+**Autherizer Roles**: everyone except for orphanage's manager 
+**Request Body**:
+```json
+
+{
+  "orphanage_id": 2,
+  "rating": 5,
+  "comment": "The children were happy and well taken care of."
+}
+
+```
+**Response**:
+```json
+
+{
+    "id": 4,
+    "data": {
+        "user_id": 4,
+        "orphanage_id": 2,
+        "rating": 5,
+        "comment": "The children were happy and well taken care of."
+    },
+    "message": "Review created successfully"
+}
+
+```
+
+### 8.2.2 POST Method
+
+**API**: http://localhost:3000/api/reviews
+**Method**: `POST`  
+
+**Request Body**:
+```json
+
+{
+  "orphanage_id": 6,
+  "rating": 5,
+  "comment": "The children were happy and well taken care of."
+}
+
+```
+**Response**:
+```json
+
+
+
+```
 
 
 
