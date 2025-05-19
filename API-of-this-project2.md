@@ -939,4 +939,248 @@
 
 ```
 
+## 10.6 POST Method 
 
+**Roles who registered as donor, sponsor and admin can make a donation. Here when the donation type is Money the operation taken is to add a payment transaction and get a some fee then track the transaction**
+
+**API**: http://localhost:3000/api/donations
+**Method**: `POST`
+
+### 10.6.1 Donate By Money
+
+
+**Request Body**:
+```json
+
+{
+  "orphanage_id":2 ,
+  "type": "money",
+  "category": "clothing",
+  "amount": 10,
+   "details": "Winter jackets for children",
+  "location": "main st, Hebron"
+}
+```
+
+**Response**:
+```json
+
+{
+    "success": true,
+    "donationId": 13,
+    "platform_fee": 0.2,
+    "amount_sent_to_cause": 9.8,
+    "message": "Donation created successfully"
+}
+
+```
+
+**new row will be added to table donation_tracking**
+
+
+### 10.6.2 Donate By non-monetary donation
+
+**notice the information of delivery: no available drivers to get the donations**
+
+
+
+**Request Body**:
+
+```json
+{
+  "orphanage_id":2 ,
+  "type": "medical",
+  "category": "healthcare",
+  "amount": 10,
+  "details": "For hospital supplies",
+  "location": "main st, Ramallah"
+}
+
+```
+
+**Response**:
+```json
+
+{
+    "success": true,
+    "donationId": 10,
+    "message": "Donation created successfully",
+    "delivery": {
+        "deliveryId": 12,
+        "message": "Delivery created but no driver was available at the moment.",
+        "driver": null
+    }
+}
+
+**new row will be added to table donation_tracking**
+
+
+
+### 10.6.3 Donate By not authorized role
+ 
+
+**Request Body**:
+```json
+{
+  "orphanage_id":2 ,
+  "type": "clothes",
+  "category": "clothing",
+  "amount": 15,
+   "details": "Winter jackets for children",
+  "location": "main st, Hebron"
+}
+
+```
+**Response**:
+
+```json
+{
+    "success": false,
+    "error": "Only donors, sponsors, or admins can create donations"
+}
+
+```
+### 10.6.4 invalid Inputs
+ 
+
+**Request Body**:
+```json
+{
+  "orphanage_id":2 ,
+  "type": "",
+  "category": "",
+  "amount": 10,
+  "details": "",
+  "location": ""
+}
+
+```
+**Response**:
+
+```json
+{
+    "errors": [
+        {
+            "type": "field",
+            "value": "",
+            "msg": "Invalid donation type",
+            "path": "type",
+            "location": "body"
+        },
+        {
+            "type": "field",
+            "value": "",
+            "msg": "Invalid donation category",
+            "path": "category",
+            "location": "body"
+        }
+    ]
+}
+
+```
+
+
+## 10.6 Track Donations
+
+** **
+
+**API**: http://localhost:3000/api/donations/6/status
+**Method**: `PATCH`
+
+**Allowed Roles**: Admins and orphanages managers.
+
+**Request Body**:
+```json
+
+{
+  "status": "delivered"
+}
+
+```
+**Response**: (authorized)
+```json
+
+{
+    "success": true,
+    "message": "Donation status updated"
+}
+
+```
+
+**Response**: (not authorized)
+```json
+
+{
+    "success": false,
+    "error": "Only admins or orphanage managers can update donation status"
+}
+
+```
+
+
+## 10.6 Track Donations (Update Status for donations)
+
+
+**API**: http://localhost:3000/api/donations/6/status
+**Method**: `PATCH`
+
+**Allowed Roles**: Admins and orphanages managers.
+
+**Request Body**:
+```json
+
+{
+  "status": "delivered"
+}
+
+```
+**Response**: (authorized)
+```json
+
+{
+    "success": true,
+    "message": "Donation status updated"
+}
+
+```
+
+**Response**: (not authorized)
+```json
+
+{
+    "success": false,
+    "error": "Only admins or orphanage managers can update donation status"
+}
+
+```
+
+
+
+## 10.7 Delete Donations
+
+** **
+
+**API**: http://localhost:3000/api/donations/5
+**Method**: `DELETE`
+
+**Allowed Roles**: Admins, orphanages managers and donation's owner.
+
+
+**Response**: (authorized)
+```json
+
+{
+    "message": "Donation deleted successfully"
+}
+
+```
+
+**Response**: (not authorized)
+```json
+
+{
+    "success": false,
+    "error": "Not authorized to Delete this donation"
+}
+
+```
