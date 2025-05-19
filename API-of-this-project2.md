@@ -117,7 +117,8 @@
 }
 
 ```
-## 7.6 Add Driver with Valid Information
+## 7.6 POST Method
+### 7.6.1 Add Driver with Valid Information
 
 **API**: http://localhost:3000/api/drivers
 **Method**: `POST`  
@@ -141,7 +142,7 @@
 }
 ```
 
-## 7.7 Add Driver with Invalid Information
+### 7.6.2 Add Driver with Invalid Information
 
 **API**: http://localhost:3000/api/drivers
 **Method**: `POST`  
@@ -177,8 +178,69 @@
     ]
 }
 ```
+### 7.6.3 Add Driver not Authrized
+
+**API**: http://localhost:3000/api/drivers
+**Method**: `POST`  
+
+**Request Body**:
+```json
+
+{
+  "name": "Ahmed Driver",
+  "phone": "123456789"
+}
 
 
+```
+**Response**:
+```json
+
+{
+    "success": false,
+    "error": "You are not authorized to add driver"
+}
+
+```
+
+# 8. Reviews (reviewRoutes.js)
+
+** In this route, anyone can make reviews on the orphanages except for the orphanages' Managers. Deleting a review can only be done by an admin without any conditions. An orphanage manager (user role) can only delete reviews on his/her orphanage if the review's comment contains bad words. These rules regulated to insure trust and transparency 
+**
+
+
+## 8.1 Get All Revies
+
+**API**: http://localhost:3000/api/reviews
+**Method**: `GET`  
+
+**Response**:
+```json
+
+
+```
+
+## 8.2 Get Revie By ID
+
+**API**: http://localhost:3000/api/reviews
+**Method**: `GET`  
+
+**Response**:
+```json
+
+
+```
+
+## 8.3 Get All Revies
+
+**API**: http://localhost:3000/api/reviews
+**Method**: `GET`  
+
+**Response**:
+```json
+
+
+```
 
 
 
