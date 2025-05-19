@@ -117,4 +117,70 @@
 }
 
 ```
+## 7.6 Add Driver
+
+**API**: http://localhost:3000/api/drivers
+**Method**: `POST`  
+
+**Request Body**:
+```json
+
+{
+  "name": "Ahmed Driver",
+  "phone": "123456789"
+}
+
+```
+**Response**:
+```json
+
+{
+    "success": true,
+    "message": "Driver created",
+    "driverId": 3
+}
+```
+
+## 7.7 Add Driver with Invalid Information
+
+**API**: http://localhost:3000/api/drivers
+**Method**: `POST`  
+
+**Request Body**:
+```json
+
+{
+  "name": "",
+  "phone": "789"
+}
+
+```
+**Response**:
+```json
+
+{
+    "errors": [
+        {
+            "type": "field",
+            "value": "",
+            "msg": "Name is required",
+            "path": "name",
+            "location": "body"
+        },
+        {
+            "type": "field",
+            "value": "789",
+            "msg": "Phone must be valid",
+            "path": "phone",
+            "location": "body"
+        }
+    ]
+}
+```
+
+
+
+
+
+
 
