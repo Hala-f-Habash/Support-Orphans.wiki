@@ -689,15 +689,15 @@
 
 ```
 ## 10. Donation Management 
-** This part shows different operations on the donations. Different APIs have different accessibility by various Roles**
+**This part shows different operations on the donations. Different APIs have different accessibility by various Roles**
 
-##10.1 Get All Donations
+## 10.1 Get All Donations
 
 **API**: http://localhost:3000/api/donations
 **Method**: `GET`  
 
 
-###10.1.1 Not Admin (Not Authorized)
+### 10.1.1 Not Admin (Not Authorized)
 
 
 **Response**:
@@ -710,7 +710,7 @@
 
 ```
 
-###10.1.2 Admin  (Authorized)
+### 10.1.2 Admin  (Authorized)
 
 
 **Response**:
@@ -754,7 +754,7 @@
 
 ```
 
-##10.2 Get Donation By ID
+## 10.2 Get Donation By ID
 
 **API**: http://localhost:3000/api/donations/id
 **Method**: `GET`  
