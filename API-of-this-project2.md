@@ -688,4 +688,255 @@
 }
 
 ```
+## 10. Donation Management 
+**  **
+
+##10.1 Get All Donations
+
+**API**: http://localhost:3000/api/donations
+**Method**: `GET`  
+
+
+###10.1.1 Not Admin (Not Authorized)
+
+
+**Response**:
+```json
+
+{
+    "success": false,
+    "error": "Only admins can view all donations"
+}
+
+```
+
+###10.1.2 Admin  (Authorized)
+
+
+**Response**:
+```json
+
+{
+    "success": true,
+    "data": [
+        {
+            "donation_id": 1,
+            "user_id": 1,
+            "orphanage_id": 1,
+            "type": "money",
+            "category": "general",
+            "amount": "100.00",
+            "details": "Donation for general needs at Hope Orphanage",
+            "created_at": "2025-05-09T17:54:13.000Z"
+        },
+        {
+            "donation_id": 2,
+            "user_id": 2,
+            "orphanage_id": 2,
+            "type": "clothes",
+            "category": "clothing",
+            "amount": null,
+            "details": "Clothes donated for children at Sunshine Home",
+            "created_at": "2025-05-09T17:54:13.000Z"
+        },
+        {
+            "donation_id": 3,
+            "user_id": 4,
+            "orphanage_id": 3,
+            "type": "books",
+            "category": "education",
+            "amount": null,
+            "details": "Books donated for educational purposes at Future Care Center",
+            "created_at": "2025-05-09T17:54:13.000Z"
+        }
+    ]
+}
+
+```
+
+##10.2 Get Donation By ID
+
+**API**: http://localhost:3000/api/donations/id
+**Method**: `GET`  
+
+
+### 10.2.1 Not Authorized 
+
+**API**: http://localhost:3000/api/donations/5
+**Method**: `GET`  
+
+**Response**:
+```json
+
+{
+    "success": false,
+    "error": "Not authorized to view this donation"
+} 
+```
+
+
+### 10.2.2  (Authorized)
+
+** Admin and Orphanage Managers can see any donation, and donation's owner can see their own donations ** 
+
+**API**: http://localhost:3000/api/donations/2
+**Method**: `GET`  
+
+**Response**:
+```json
+{
+    "success": true,
+    "data": {
+        "donation_id": 6,
+        "user_id": 4,
+        "orphanage_id": 1,
+        "type": "money",
+        "category": "education",
+        "amount": "50.00",
+        "details": "For school supplies",
+        "created_at": "2025-05-12T14:40:37.000Z"
+    }
+}
+
+```
+
+##10.3 Get User's Donation 
+
+**API**: http://localhost:3000/api/donations/user/my-donations
+**Method**: `GET`  
+
+**Response**:
+```json
+
+
+{
+    "success": true,
+    "data": [
+        {
+            "donation_id": 3,
+            "user_id": 4,
+            "orphanage_id": 3,
+            "type": "books",
+            "category": "education",
+            "amount": null,
+            "details": "Books donated for educational purposes at Future Care Center",
+            "created_at": "2025-05-09T17:54:13.000Z"
+        },
+        {
+            "donation_id": 6,
+            "user_id": 4,
+            "orphanage_id": 1,
+            "type": "money",
+            "category": "education",
+            "amount": "50.00",
+            "details": "For school supplies",
+            "created_at": "2025-05-12T14:40:37.000Z"
+        }
+    ]
+}
+```
+
+
+##10.4 Get Donation By orphanage ID 
+
+**API**: http://localhost:3000/api/donations/orphanage/1
+**Method**: `GET`  
+
+**Response**:
+```json
+
+{
+    "success": true,
+    "data": [
+        {
+            "donation_id": 1,
+            "user_id": 1,
+            "orphanage_id": 1,
+            "type": "money",
+            "category": "general",
+            "amount": "100.00",
+            "details": "Donation for general needs at Hope Orphanage",
+            "created_at": "2025-05-09T17:54:13.000Z"
+        },
+        {
+            "donation_id": 4,
+            "user_id": 5,
+            "orphanage_id": 1,
+            "type": "clothes",
+            "category": "clothing",
+            "amount": null,
+            "details": "Winter jackets for children",
+            "created_at": "2025-05-12T14:17:43.000Z"
+        },
+        {
+            "donation_id": 5,
+            "user_id": 5,
+            "orphanage_id": 1,
+            "type": "clothes",
+            "category": "clothing",
+            "amount": null,
+            "details": "Winter jackets for children",
+            "created_at": "2025-05-12T14:23:51.000Z"
+        },
+        {
+            "donation_id": 6,
+            "user_id": 4,
+            "orphanage_id": 1,
+            "type": "money",
+            "category": "education",
+            "amount": "50.00",
+            "details": "For school supplies",
+            "created_at": "2025-05-12T14:40:37.000Z"
+        }
+    ]
+}
+
+```
+
+##10.5 Get Donation sorted by type
+
+**API**: http://localhost:3000/api/donations/type_summary
+**Method**: `GET`  
+
+**Response**:
+```json
+
+{
+    "success": true,
+    "data": [
+        {
+            "type": "money",
+            "count": 4
+        },
+        {
+            "type": "clothes",
+            "count": 3
+        },
+        {
+            "type": "books",
+            "count": 1
+        },
+        {
+            "type": "medical",
+            "count": 4
+        }
+    ],
+    "chartData": {
+        "labels": [
+            "money",
+            "clothes",
+            "books",
+            "medical"
+        ],
+        "values": [
+            4,
+            3,
+            1,
+            4
+        ]
+    }
+}
+
+```
+
 
