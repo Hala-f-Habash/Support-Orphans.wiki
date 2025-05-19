@@ -101,3 +101,37 @@ exports.notifyDonors_Sponsors = async (title, description, location) => {
 ![map](https://github.com/Hala-f-Habash/Support-Orphans/blob/main/uploads/map.png)
 
 ## 3. bad-words (Content Filtering)
+Node.js profanity filtering library
+### Key Features:
+* Local processing
+* Customizable word list
+
+### Typical Use Cases:
+Filtering user comments
+
+```
+const Filter = require('bad-words');
+
+exports.deleteReview = async (user, reviewId) => {
+
+  const review = await reviewRepo.getReviewById(reviewId);
+
+  // Orphanage managers - must check ownership
+  if (user.role === 'orphanageManager') {
+    const orphanage = await orphanageService.getOrphanageById(review.orphanage_id);
+    if (!orphanage || orphanage.manager_id !== user.userId) {
+      throw new Error('You are not allowed to delete this review');
+    }
+    const filter = new Filter();
+         if (!filter.isProfane(review.comment)) {
+          throw new Error('Cannot delete review: no inappropriate content');
+          }
+   
+    return await reviewRepo.deleteReviewsByID(reviewId);
+  }
+
+  throw new Error('You are not authorized to delete reviews');
+};
+
+```
+
