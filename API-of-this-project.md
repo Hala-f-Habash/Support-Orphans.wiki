@@ -1,5 +1,5 @@
 
-# 1. Sign-Up (authRoutes.js)
+# 1. Sign-Up 
 
 **In the users table in the project database, there are several roles, each of which has specific permissions. By signing up, the user can specify his role to add it to the users table.**
 
@@ -201,7 +201,7 @@
     }
 }
 ```
-# 2. Log-In (authRoutes.js)
+# 2. Log-In 
 To implement authentication for users in Node.js using **JWT**, and **bcrypt** for passwords, we use JWT  to identify who the user is and to grant permissions , The response of the log-in contains the JWT of the user, to use it in the request header later.
 
 ## 2.1 Log-In-admin
@@ -367,6 +367,175 @@ To implement authentication for users in Node.js using **JWT**, and **bcrypt** f
     }
 }
 ```
+# 3. Orphan Profiles & Sponsorships 
+**Sponsors can only sponsor.** 
+
+This feature allows orphanage managers to create and manage orphan profiles that include personal information (name, age), education status, health conditions, and profile images. Sponsors can view orphans and choose to sponsor a child using either a **one-time** or **monthly** model.
+Each orphan profile also displays:
+
+* Real-time updates (education, health, general).
+* Uploaded media via **multer** .
+* Sponsorship history.
+
+## 3.1 View All Orphans
+
+**API**: http://localhost:3000/api/orphans
+**Method**: `GET`  
+**Response**:
+```json
+[
+    {
+        "orphan_id": 1,
+        "name": "Emma Williams",
+        "age": 7,
+        "education": "Kindergarten",
+        "health": "Good health, no issues",
+        "orphanage_id": 1,
+        "profile_img": "emma.jpg"
+    },
+    {
+        "orphan_id": 2,
+        "name": "Liam Johnson",
+        "age": 12,
+        "education": "Primary School",
+        "health": "Needs medical checkup",
+        "orphanage_id": 2,
+        "profile_img": "liam.jpg"
+    },
+    {
+        "orphan_id": 3,
+        "name": "Sophia Brown",
+        "age": 9,
+        "education": "Elementary School",
+        "health": "Asthma, needs care",
+        "orphanage_id": 3,
+        "profile_img": "sophia.jpg"
+    },
+    {
+        "orphan_id": 4,
+        "name": "mariam",
+        "age": 12,
+        "education": "Grad4",
+        "health": "Healthy",
+        "orphanage_id": 2,
+        "profile_img": null
+    },
+    {
+        "orphan_id": 5,
+        "name": "noor",
+        "age": 8,
+        "education": "Not Studieng",
+        "health": "Healthy",
+        "orphanage_id": 1,
+        "profile_img": null
+    },
+    {
+        "orphan_id": 6,
+        "name": "Ali",
+        "age": 10,
+        "education": "Grade4",
+        "health": "Healthy",
+        "orphanage_id": 3,
+        "profile_img": null
+    },
+    {
+        "orphan_id": 7,
+        "name": "Alia",
+        "age": 10,
+        "education": "Grade4",
+        "health": "Healthy",
+        "orphanage_id": 2,
+        "profile_img": "1746966496453-p6.jpg"
+    },
+    {
+        "orphan_id": 8,
+        "name": "samia",
+        "age": 12,
+        "education": "Grade4",
+        "health": "Healthy",
+        "orphanage_id": 3,
+        "profile_img": "1747488744693-p5.jpg"
+    }
+]
+```
+## 3.2 View Specific Orphan By ID 
+
+**API**: http://localhost:3000/api/orphans/1
+**Method**: `GET`  
+
+**Response**:
+```json
+{
+    "orphan": {
+        "orphan_id": 1,
+        "name": "Emma Williams",
+        "age": 7,
+        "education": "Kindergarten",
+        "health": "Good health, no issues",
+        "orphanage_id": 1,
+        "profile_img": "http://localhost:3000/uploads/emma.jpg"
+    },
+    "updates": [
+        {
+            "update_id": 1,
+            "orphan_id": 1,
+            "type": "education",
+            "description": "Child started school again",
+            "media_url": "C:\\Users\\97059\\Desktop\\All Semesters\\2'nd semester 2024-2025\\Advanced software\\Project_hopeconnect\\uploads\\p1.jpg",
+            "created_at": "2025-05-11T11:32:37.000Z"
+        }
+    ],
+    "sponsors": [
+        {
+            "sponsorship_id": 1,
+            "user_id": 1,
+            "orphan_id": 1,
+            "type": "monthly",
+            "amount": "50.00",
+            "start_date": "2024-12-31T22:00:00.000Z",
+            "end_date": null
+        },
+        {
+            "sponsorship_id": 8,
+            "user_id": 5,
+            "orphan_id": 1,
+            "type": "one-time",
+            "amount": "400.00",
+            "start_date": "2025-05-10T21:00:00.000Z",
+            "end_date": null
+        }
+    ]
+}
+```
+## 3.3 Add Orphan Profile 
+**Admin Only**
+
+**API**: http://localhost:3000/api/orphans
+**Method**: `POST`  
+**Header**:`Authorization : eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjgsIm5hbWUiOiIgd2FsZWVkIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzQ3NjY1MjY2LCJleHAiOjE3NDc2Njg4NjZ9.Ax7T9jrPFhGYYZDhlHuMoz6Kb4pbw-ovMF9_jKQVjCE` 
+
+**Body**:
+```json
+{
+
+    "name":"rami",
+    "age":9,
+    "education":"Grade3",
+    "health":"Helthy",
+    " orphanage_id":4,
+    "profile_img":"http://localhost:3000/uploads/p1.jpg"
+}
+```
+**Response**:
+```json
+{
+    "message": "Orphan created",
+    "orphanId": 10
+}
+```
+
+
+
 
 
 
