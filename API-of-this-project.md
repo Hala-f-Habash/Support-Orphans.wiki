@@ -204,7 +204,7 @@
 # 2. Log-In (authRoutes.js)
 To implement authentication for users in Node.js using **JWT**, and **bcrypt** for passwords, we use JWT  to identify who the user is and to grant permissions , The response of the log-in contains the JWT of the user, to use it in the request header later.
 
-## 2.1 Sign-up-admin
+## 2.1 Log-In-admin
 
 **API**: http://localhost:3000/api/auth/login
 **Method**: `POST`
@@ -233,7 +233,7 @@ To implement authentication for users in Node.js using **JWT**, and **bcrypt** f
 }
 
 ```
-## 2.2 Sign-up-sponsor
+## 2.2 Log-In-sponsor
 
 **API**: http://localhost:3000/api/auth/login
 **Method**: `POST`
@@ -262,7 +262,7 @@ To implement authentication for users in Node.js using **JWT**, and **bcrypt** f
 }
 
 ```
-## 2.3 Sign-up-donor
+## 2.3 Log-In-donor
 
 **Request Body**:
 ```json
@@ -289,7 +289,7 @@ To implement authentication for users in Node.js using **JWT**, and **bcrypt** f
 }
 
 ```
-## 2.4 Sign-up-orphanageManager
+## 2.4Log-In-orphanageManager
 
 **Request Body**:
 ```json
@@ -315,7 +315,7 @@ To implement authentication for users in Node.js using **JWT**, and **bcrypt** f
     }
 }
 ```
-## 2.5 Sign-up-volunteer
+## 2.5 Log-In-volunteer
 
 **Request Body**:
 ```json
@@ -341,7 +341,7 @@ To implement authentication for users in Node.js using **JWT**, and **bcrypt** f
     }
 }
 ```
-## 2.6 Sign-up-driver
+## 2.6 Log-In-driver
 
 **Request Body**:
 ```json
