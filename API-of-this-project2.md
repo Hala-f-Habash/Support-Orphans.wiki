@@ -1,0 +1,100 @@
+
+# 7. Driver (driverRoutes.js)
+
+**In this project, we need to get non-financial donations from donors, then deliver them to orphanages or the desired destination. In this table, we can see only drivers added by the admin, not the registered drivers, who need to be reviewed by the admin to add them.**
+
+## 7.1 Get All Drivers 
+
+**API**: http://localhost:3000/api/drivers
+**Method**: `GET`  
+
+**Response**:
+```json
+{
+    "success": true,
+    "drivers": [
+        {
+            "driver_id": 1,
+            "name": "Momen",
+            "phone": "121",
+            "is_available": 0
+        },
+        {
+            "driver_id": 2,
+            "name": "Ali",
+            "phone": "3",
+            "is_available": 0
+        },
+        {
+            "driver_id": 3,
+            "name": "Ahmed Driver",
+            "phone": "123456789",
+            "is_available": 1
+        }
+    ]
+}
+```
+
+## 7.2 Get Available Drivers
+
+**API**: http://localhost:3000/api/drivers/available
+**Method**: `GET`  
+
+**Response**:
+```json
+
+{
+    "success": true,
+    "drivers": [
+        {
+            "driver_id": 2,
+            "name": "Ali",
+            "phone": "3",
+            "is_available": 1
+        },
+        {
+            "driver_id": 3,
+            "name": "Ahmed Driver",
+            "phone": "123456789",
+            "is_available": 1
+        }
+    ]
+}
+
+```
+## 7.3 Get Driver By ID
+
+**API**: http://localhost:3000/api/drivers/2
+**Method**: `GET`  
+
+**Response**:
+```json
+{
+    "success": true,
+    "message": "Driver found",
+    "driver": {
+        "driver_id": 2,
+        "name": "Ali",
+        "phone": "3",
+        "is_available": 0
+    }
+}
+
+```
+
+## 7.4
+
+**API**: http://localhost:3000/api/drivers/3
+**Method**: `DELETE`  
+
+**Response**:
+```json
+
+{
+    "success": true,
+    "message": "Driver deleted"
+}
+
+```
+
+
