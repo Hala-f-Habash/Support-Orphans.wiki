@@ -1,8 +1,7 @@
-# API Of This Project
 
-## 1. Sign-Up (authRoutes.js)
+# 1. Sign-Up (authRoutes.js)
 
-### 1.1 Invalid Sign-up
+## 1.1 Invalid Sign-up
 
 **API**: http://localhost:3000/api/auth/register 
 **Method**: `POST`  
@@ -51,7 +50,7 @@
     ]
 }
 ```
-### 1.2 Sign-up-admin
+## 1.2 Sign-up-admin
 
 **API**: http://localhost:3000/api/auth/register 
 **Method**: `POST`  
@@ -76,7 +75,7 @@
     }
 }
 ```
-### 1.3 Sign-up-donor
+## 1.3 Sign-up-donor
   
 **Request Body**:
 ```json
@@ -102,7 +101,7 @@
 }
 
 ```
-### 1.4 Sign-up-volunteer
+## 1.4 Sign-up-volunteer
 **Request Body**:
 ```json
 {
@@ -126,7 +125,7 @@
 }
 
 ```
-### 1.5 Sign-up-sponsor
+## 1.5 Sign-up-sponsor
 **Request Body**:
 ```json
 {
@@ -151,7 +150,7 @@
 }
 
 ```
-### 1.6 Sign-up-orphanageManager
+## 1.6 Sign-up-orphanageManager
 **Request Body**:
 ```json
 {
@@ -175,7 +174,7 @@
     }
 }
 ```
-### 1.7 Sign-up-driver
+## 1.7 Sign-up-driver
 **Request Body**:
 ```json
 {
@@ -199,4 +198,6 @@
         "role": "driver"
     }
 }
+```
+# 2. Log-In (authRoutes.js)
 
