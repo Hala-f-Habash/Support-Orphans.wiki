@@ -512,7 +512,9 @@ Each orphan profile also displays:
 
 **API**: http://localhost:3000/api/orphans
 **Method**: `POST`  
-**Header**:`Authorization : eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjgsIm5hbWUiOiIgd2FsZWVkIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzQ3NjY1MjY2LCJleHAiOjE3NDc2Njg4NjZ9.Ax7T9jrPFhGYYZDhlHuMoz6Kb4pbw-ovMF9_jKQVjCE` 
+
+**Header**:
+Authorization : `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjgsIm5hbWUiOiIgd2FsZWVkIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzQ3NjY1MjY2LCJleHAiOjE3NDc2Njg4NjZ9.Ax7T9jrPFhGYYZDhlHuMoz6Kb4pbw-ovMF9_jKQVjCE` 
 
 **Body**:
 ```json
@@ -533,6 +535,76 @@ Each orphan profile also displays:
     "orphanId": 10
 }
 ```
+## 3.4 Add Sponsor Ship By Sponsor
+**SponsorsOnly**
+
+**API**: http://localhost:3000/api/orphans/1/sponsor
+**Method**: `POST`  
+
+**Header**: 
+Authorization : `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjUsIm5hbWUiOiIgSGFsYSIsInJvbGUiOiJzcG9uc29yIiwiaWF0IjoxNzQ2OTYxMjcwLCJleHAiOjE3NDY5NjQ4NzB9.Tx5lPKIAz5WwZOazHZcWTm7wp1XkGyz0H9v7rsBdazo` 
+
+**Body**:
+```json
+{
+  "type": "one-time",
+  "amount": 400
+}
+```
+**Response**:
+```json
+{
+    "message": "Sponsorship successful",
+    "sponsorshipId": 8
+}
+```
+## 3.5 Not Sponsor cant sponsor
+**API**: http://localhost:3000/api/orphans/1/sponsor
+**Method**: `POST`  
+
+**Header**: 
+Authorization : `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjUsIm5hbWUiOiIgSGFsYSIsInJvbGUiOiJzcG9uc29yIiwiaWF0IjoxNzQ2OTYxMjcwLCJleHAiOjE3NDY5NjQ4NzB9.Tx5lPKIAz5WwZOazHZcWTm7wp1XkGyz0H9v7rsBdazt` 
+
+**Body**:
+```json
+{
+  "type": "one-time",
+  "amount": 400
+}
+```
+**Response**:
+```json
+{
+    "error": "Only sponsors can perform this action"
+}
+```
+## 3.6 Update Orphans Profile
+**Admin Only**
+
+**API**: http://localhost:3000/api/orphans/1/updates
+**Method**: `POST`  
+
+**Header**: 
+Authorization : `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjgsIm5hbWUiOiIgd2FsZWVkIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzQ2OTYyOTk0LCJleHAiOjE3NDY5NjY1OTR9.s0DmjQ3xmea-wqDPQ8_dfgHFea_0H4SIm-5mQ2caCp0`
+
+**Body**:
+```json
+{
+  "type": "education",
+  "description": "Child started school again",
+  "media_url": "http://localhost:3000/uploads/update1.jpg"
+}
+
+```
+**Response**:
+```json
+{
+    "message": "Update added",
+    "updateId": 1
+}
+```
+# 4. Volunteer & Service Matching
+
 
 
 
