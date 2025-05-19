@@ -800,7 +800,7 @@
 
 ```
 
-##10.3 Get User's Donation 
+## 10.3 Get User's Donation 
 
 **API**: http://localhost:3000/api/donations/user/my-donations
 **Method**: `GET`  
@@ -837,7 +837,7 @@
 ```
 
 
-##10.4 Get Donation By orphanage ID 
+## 10.4 Get Donation By orphanage ID 
 
 **API**: http://localhost:3000/api/donations/orphanage/1
 **Method**: `GET`  
@@ -893,7 +893,7 @@
 
 ```
 
-##10.5 Get Donation sorted by type
+## 10.5 Get Donation sorted by type
 
 **API**: http://localhost:3000/api/donations/type_summary
 **Method**: `GET`  
