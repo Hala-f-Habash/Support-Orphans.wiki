@@ -302,6 +302,7 @@
 **Method**: `POST`  
 
 **Authorized Roles**: Everyone can create reviews except for the orphanage's manager 
+
 **Request Body**:
 ```json
 
@@ -375,6 +376,65 @@
     "error": "you are an orphanage's manager you can not make reviews"
 }
 
+
+```
+
+
+
+## 8.3 Delete Method
+
+**API**: http://localhost:3000/api/reviews/1
+
+**Method**: `DELETE`  
+
+### 8.3.1 Delete a Review successfully 
+
+**API**: http://localhost:3000/api/reviews/1
+**Method**: `DELETE`  
+
+
+**Note**: in this example the manager tries to delete a review with inappropriate content. The same message appears when an admin tries to delete a review.
+
+**Response**:
+```json
+{
+    "success": true,
+    "message": "Review deleted successfully"
+}
+
+```
+
+### 8.3.2 Manager Delete a Review Denied 
+
+
+**API**: http://localhost:3000/api/reviews/1
+**Method**: `DELETE`  
+
+
+
+**Response**:
+```json
+{
+    "success": false,
+    "error": "Cannot delete review: no inappropriate content"
+}
+
+```
+
+### 8.3.3 Delete a Review not authorized
+
+
+**API**: http://localhost:3000/api/reviews/1
+**Method**: `DELETE`  
+
+
+
+**Response**:
+```json
+{
+    "success": false,
+    "error": "You are not authorized to delete reviews"
+} 
 
 ```
 
