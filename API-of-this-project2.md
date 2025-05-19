@@ -183,7 +183,7 @@
     ]
 }
 ```
-### 7.6.3 Add Driver not Authrized
+### 7.6.3 Add Driver not Authorized
 
 **API**: http://localhost:3000/api/drivers
 **Method**: `POST`  
@@ -208,7 +208,7 @@
 
 ```
 
-# 8. Reviews (reviewRoutes.js)
+# 8. Reviews And Trust 
 
 ** In this route, anyone can make reviews on the orphanages except for the orphanages' Managers. Deleting a review can only be done by an admin without any conditions. An orphanage manager (user role) can only delete reviews on his/her orphanage if the review's comment contains bad words. These rules were regulated to ensure trust and transparency 
 **
@@ -290,13 +290,13 @@
 
 ```
 
-## 8.2 POST Method
+## 8.4 POST Method
 
 **API**: http://localhost:3000/api/reviews
 
 **Method**: `POST` 
 
-### 8.2.1 Create Review Successfully 
+### 8.4.1 Create Review Successfully 
 
 **API**: http://localhost:3000/api/reviews
 **Method**: `POST`  
@@ -329,7 +329,7 @@
 
 ```
 
-### 8.2.2 Create Review but no such orphanage
+### 8.4.2 Create Review but no such orphanage
 
 **API**: http://localhost:3000/api/reviews
 **Method**: `POST`  
@@ -353,7 +353,7 @@
 
 ```
 
-### 8.2.3 POST Method
+### 8.4.3 POST Method
 
 **API**: http://localhost:3000/api/reviews
 **Method**: `POST`  
@@ -381,13 +381,13 @@
 
 
 
-## 8.3 Delete Method
+## 8.5 Delete Method
 
 **API**: http://localhost:3000/api/reviews/1
 
 **Method**: `DELETE`  
 
-### 8.3.1 Delete a Review successfully 
+### 8.5.1 Delete a Review successfully 
 
 **API**: http://localhost:3000/api/reviews/1
 **Method**: `DELETE`  
@@ -404,7 +404,7 @@
 
 ```
 
-### 8.3.2 Manager Delete a Review Denied 
+### 8.5.2 Manager Delete a Review Denied 
 
 
 **API**: http://localhost:3000/api/reviews/1
@@ -421,7 +421,7 @@
 
 ```
 
-### 8.3.3 Delete a Review not authorized
+### 8.5.3 Delete a Review not authorized
 
 
 **API**: http://localhost:3000/api/reviews/1
@@ -436,6 +436,61 @@
     "error": "You are not authorized to delete reviews"
 } 
 
+```
+## 8.6 PUT Method
+
+**API**: http://localhost:3000/api/orphanage/id/verify
+**Method**: `PUT`  
+
+###8.6.1  Update verify flag not by Admin
+
+**API**: http://localhost:3000/api/orphanage/3/verify
+**Method**: `PUT`  
+
+
+**Request Body**:
+```json
+{
+  "verified": false
+}
+
+
+```
+**Response**:
+```json
+
+{
+    "success": false,
+    "error": "Only admins can verify orphanages"
+}
+```
+
+###8.6.2  Update verify flag by Admin
+
+**API**: http://localhost:3000/api/orphanage/3/verify
+**Method**: `PUT`  
+
+
+**Request Body**:
+```json
+{
+  "verified": true
+}
+
+
+```
+
+**Response**:
+```json
+
+{
+    "success": true,
+    "message": "Verification status updated",
+    "data": {
+        "orphanageId": "2",
+        "verified": true
+    }
+}
 ```
 
 
