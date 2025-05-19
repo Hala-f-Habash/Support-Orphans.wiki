@@ -689,7 +689,7 @@
 
 ```
 ## 10. Donation Management 
-**  **
+** This part shows different operations on the donations. Different APIs have different accessibility by various Roles**
 
 ##10.1 Get All Donations
 
