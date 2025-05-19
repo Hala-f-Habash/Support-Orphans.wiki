@@ -98,3 +98,6 @@ exports.notifyDonors_Sponsors = async (title, description, location) => {
 };
 
 ```
+![map](https://github.com/Hala-f-Habash/Support-Orphans/blob/main/uploads/map.png)
+
+## 3. bad-words (Content Filtering)
