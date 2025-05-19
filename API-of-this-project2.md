@@ -104,6 +104,9 @@
 **Request Body**:
 ```json
 
+{
+  "is_available": false
+}
 
 ```
 **Response**:
