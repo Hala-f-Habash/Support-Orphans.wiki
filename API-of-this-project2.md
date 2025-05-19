@@ -493,6 +493,140 @@
 }
 ```
 
+## 9. Logistics & Resource Distribution
+
+### 9.1 GET Deliveries by status type
+
+**API**: http://localhost:3000/api/delivery/in_transit
+**Method**: `GET`  
+
+**Response**:
+```json
+{
+    "success": true,
+    "deliveries": [
+        {
+            "delivery_id": 2,
+            "donation_id": 2,
+            "status": "in_transit",
+            "assigned_to": "driver 2",
+            "location": "456 Oak St, City, Country",
+            "lat": null,
+            "lng": null,
+            "delivery_time": null,
+            "driver_id": null
+        },
+        {
+            "delivery_id": 4,
+            "donation_id": 3,
+            "status": "in_transit",
+            "assigned_to": "Momen",
+            "location": "15 Main St, Nablus",
+            "lat": null,
+            "lng": null,
+            "delivery_time": null,
+            "driver_id": 1
+        }
+    ]
+}
+```
+
+**API**: http://localhost:3000/api/delivery/done
+**Method**: `GET`  
+
+**Response**:
+```json
+
+{
+    "success": true,
+    "deliveries": [
+        {
+            "delivery_id": 3,
+            "donation_id": 3,
+            "status": "done",
+            "assigned_to": "driver 3",
+            "location": "789 Pine St, City, Country",
+            "lat": null,
+            "lng": null,
+            "delivery_time": null,
+            "driver_id": null
+        }
+    ]
+}
+
+```
+
+### 9.2 GET Deliveries location by ID
+
+
+**API**: http://localhost:3000/api/delivery/5/track
+**Method**: `GET`  
+
+
+**Response**:
+```json
+
+{
+    "success": true,
+    "location": {
+        "lat": "40.73061000",
+        "lng": "-73.93524200"
+    }
+}
+
+```
+
+### 9.3 Update delivery Status
+
+
+**API**: http://localhost:3000/api/delivery/4/status
+**Method**: `PUT`  
+
+**Request Body**:
+
+```json
+{
+  "status": "in_transit"
+}
+
+```
+**Response**:
+
+```json
+
+{
+    "success": true,
+    "message": "Status updated"
+}
+
+```
+
+
+### 9.4 Update delivery Location 
+
+**API**: http://localhost:3000/api/delivery/5/location
+**Method**: `PUT`  
+
+**Request Body**:
+
+```json
+{
+  "lat": 40.730610,
+  "lng": -73.935242
+}
+
+
+```
+**Response**:
+
+```json
+
+{
+    "success": true,
+    "message": "Location updated"
+}
+
+```
 
 
 
