@@ -16,10 +16,10 @@
 Handles authentication (via JWT), and uploads images 
 
 * **Routes**:
-  Define RESTful endpoints (`/api/orphanages`, `/api/donations`, etc.) and route requests to their respective controllers. Clean mapping between HTTP verbs and CRUD operations.
+  Define RESTful endpoints (`/api/orphanages`, `/api/donations`, etc.) and route requests to their respective controllers. Clean mapping between HTTP verbs and CRUD operations. They validate input (via middleware).
 
 * **Controllers**:
-  Interface between HTTP requests and services. They validate input (via middleware), call business logic, and return responses.
+  Interface between HTTP requests and services. Check for authorization, call business logic, and return responses.
 
 * **Services**:
   Encapsulate business rules and workflows (e.g., assigning drivers to deliveries, verifying orphanages,sponsorship matching, donation fee processing, and email notification). Services coordinate with repositories and enforce domain-specific logic.
