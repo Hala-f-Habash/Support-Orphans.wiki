@@ -2095,7 +2095,7 @@ Authorization : `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjgsIm5
   "category": "clothing",
   "amount": 10,
    "details": "Winter jackets for children",
-  "location": "main st, Hebron"
+  "location": "Hebron , Palestine"
 }
 ```
 
@@ -2125,14 +2125,14 @@ Authorization : `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjgsIm5
 
 ```json
 {
-  "orphanage_id":2 ,
+  "orphanage_id":1 ,
   "type": "medical",
   "category": "healthcare",
   "amount": 10,
   "details": "For hospital supplies",
-  "location": "main st, Ramallah"
+  "location": "Cairo, Egypt"
 }
-
+  
 ```
 
 **Response**:
@@ -2140,12 +2140,13 @@ Authorization : `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjgsIm5
 
 {
     "success": true,
-    "donationId": 10,
+    "donationId": 17,
     "message": "Donation created successfully",
     "delivery": {
-        "deliveryId": 12,
-        "message": "Delivery created but no driver was available at the moment.",
-        "driver": null
+        "deliveryId": 18,
+        "message": "Delivery assigned to driver Ali, process will start within a week",
+        "driver": "Ali",
+        "mapUrl": "https://www.openstreetmap.org/?mlat=30.0443879&mlon=31.2357257#map=16/30.0443879/31.2357257"
     }
 }
 ```
@@ -2165,7 +2166,7 @@ Authorization : `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjgsIm5
   "category": "clothing",
   "amount": 15,
    "details": "Winter jackets for children",
-  "location": "main st, Hebron"
+  "location": "Hebron , Palestine"
 }
 
 ```
