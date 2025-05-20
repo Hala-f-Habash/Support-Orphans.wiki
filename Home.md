@@ -22,13 +22,13 @@ Handles authentication (via JWT), and uploads images
   Interface between HTTP requests and services. Check for authorization, call business logic, and return responses.
 
 * **Services**:
-  Encapsulate business rules and workflows (e.g., assigning drivers to deliveries, verifying orphanages,sponsorship matching, donation fee processing, and email notification). Services coordinate with repositories and enforce domain-specific logic.
+  Encapsulate business rules and workflows (e.g., assigning drivers to deliveries, verifying orphanages, sponsorship matching, donation fee processing, and email notification). Services coordinate with repositories and enforce domain-specific logic.
 
 * **Repositories (Persistence Layer)**:
   Perform raw SQL operations using `mysql2`. Repositories handle all database interactions, enabling service logic to remain decoupled from DB specifics.
 
 * **Validation**:
-  Uses `express-validator` to validate and sanitize request data. Central to ensuring only valid and secure input is processed.
+  Uses `express-validator` to validate and sanitize request data. Central to ensuring that only valid and secure input is processed.
 
 ## **why Layered Architecture?**
 ### **Scalability and Maintainability**
